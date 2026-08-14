@@ -475,6 +475,137 @@ svg { width: 100%; height: 100%; }
 }
 
 /* ==========================================================================
+   First visit — numbered because the steps are a real sequence
+   ========================================================================== */
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.step { position: relative; }
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.step h3 { margin-bottom: 0.45rem; }
+
+.step p {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 560px) {
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.75rem; }
+}
+
+@media (min-width: 900px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+
+  /* Connector only in the four-across layout, where the run is predictable. */
+  .step::after {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    left: 3.1rem;
+    right: -1.75rem;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .step:last-child::after { display: none; }
+}
+
+/* ==========================================================================
+   Notes
+   ========================================================================== */
+
+.note {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.note:first-child { padding-top: 0; }
+.note:last-child { padding-bottom: 0; border-bottom: none; }
+
+.note-date {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+
+.note h3 { margin: 0.35rem 0 0.4rem; }
+
+.note p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   FAQ — native <details> so it works without JS and stays keyboard-accessible
+   ========================================================================== */
+
+.faq details { border-bottom: 1px solid var(--border); }
+
+.faq details:last-child { border-bottom: none; }
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.2rem 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary:hover { color: var(--accent); }
+
+/* Chevron drawn from two borders — rotates to point up when open. */
+.faq summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.25rem;
+  border-right: 1.6px solid var(--accent);
+  border-bottom: 1.6px solid var(--accent);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.25s;
+}
+
+.faq details[open] summary::after { transform: translateY(15%) rotate(-135deg); }
+
+.faq details p {
+  padding-bottom: 1.2rem;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+/* ==========================================================================
    Timeline
    ========================================================================== */
 
@@ -664,8 +795,9 @@ a.contact-row:hover { background: var(--accent-soft); }
 }
 
 /* Stagger siblings within a group. */
-.cards .reveal:nth-child(2) { transition-delay: 0.08s; }
-.cards .reveal:nth-child(3) { transition-delay: 0.16s; }
+.cards .reveal:nth-child(2), .steps .reveal:nth-child(2) { transition-delay: 0.08s; }
+.cards .reveal:nth-child(3), .steps .reveal:nth-child(3) { transition-delay: 0.16s; }
+.steps .reveal:nth-child(4) { transition-delay: 0.24s; }
 
 .hero-text .reveal:nth-child(2) { transition-delay: 0.05s; }
 .hero-text .reveal:nth-child(3) { transition-delay: 0.1s; }
