@@ -539,65 +539,6 @@ svg { width: 100%; height: 100%; }
 }
 
 /* ==========================================================================
-   Research
-   ========================================================================== */
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.15rem;
-}
-
-.work-card {
-  padding: 1.85rem 1.6rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition: transform 0.28s, box-shadow 0.28s;
-}
-
-.work-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  margin-bottom: 0.85rem;
-  padding: 0.24rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--muted);
-}
-
-.badge::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.badge-live {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.work-card h3 { margin-bottom: 0.45rem; }
-
-.work-card p {
-  font-size: 0.94rem;
-  color: var(--ink-soft);
-}
-
-/* ==========================================================================
    Contact
    ========================================================================== */
 
@@ -723,10 +664,8 @@ a.contact-row:hover { background: var(--accent-soft); }
 }
 
 /* Stagger siblings within a group. */
-.cards .reveal:nth-child(2),
-.work-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
-.cards .reveal:nth-child(3)     { transition-delay: 0.16s; }
-.cards .reveal:nth-child(4)     { transition-delay: 0.24s; }
+.cards .reveal:nth-child(2) { transition-delay: 0.08s; }
+.cards .reveal:nth-child(3) { transition-delay: 0.16s; }
 
 .hero-text .reveal:nth-child(2) { transition-delay: 0.05s; }
 .hero-text .reveal:nth-child(3) { transition-delay: 0.1s; }
@@ -812,7 +751,7 @@ a.contact-row:hover { background: var(--accent-soft); }
   }
 
   .js .reveal { opacity: 1; transform: none; }
-  .btn:hover, .card:hover, .work-card:hover { transform: none; }
+  .btn:hover, .card:hover { transform: none; }
 }
 
 /* ==========================================================================
