@@ -14,6 +14,7 @@
   --accent:        #3f6f5b;
   --accent-hover:  #35604e;
   --accent-soft:   #e6efe9;
+  --on-accent:     #ffffff;  /* text that sits on --accent */
   --border:        #e6e1d8;
   --nav-bg:        rgba(251, 249, 246, 0.82);
   --shadow-sm:     0 1px 2px rgba(31, 42, 38, 0.05);
@@ -40,6 +41,7 @@
     --accent:        #7fb79c;
     --accent-hover:  #93c7ad;
     --accent-soft:   #22302a;
+    --on-accent:     #10201a;  /* sage lightens in dark mode, so flip to dark text */
     --border:        #2a342f;
     --nav-bg:        rgba(18, 22, 20, 0.82);
     --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.4);
@@ -196,7 +198,7 @@ svg { width: 100%; height: 100%; }
 /* `.nav-links a` (0,1,1) outranks `.btn-primary` (0,1,0), so the CTA's own
    colours need a matching-strength selector or the text renders muted-on-green. */
 .nav-links a.nav-cta,
-.nav-links a.nav-cta:hover { color: #fff; }
+.nav-links a.nav-cta:hover { color: var(--on-accent); }
 
 .nav-toggle {
   display: none;
@@ -252,18 +254,11 @@ svg { width: 100%; height: 100%; }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   box-shadow: var(--shadow-md);
 }
 
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-/* Sage lightens in dark mode, so the button needs dark text to stay legible. */
-@media (prefers-color-scheme: dark) {
-  .btn-primary,
-  .nav-links a.nav-cta,
-  .nav-links a.nav-cta:hover { color: #10201a; }
-}
 
 .btn-ghost {
   border-color: var(--border);
