@@ -34,7 +34,7 @@ in [[Kashaya and Mithyatva]].
 The corrective, from letter 4, is the river:
 
 > આપણા ગામની નદી અનેક વર્ષોથી જેમની તેમ વહી રહી છે. નદીસ્વરૂપે તો તે જ છે પણ
-> તેનું પાણી … આજે સેંકડો માઈલ દૂર વહી ગયું છે.
+> તેનું પાણી જે આપણે ગઈ કાલે જોયું હતું તે આજે સેંકડો માઈલ દૂર વહી ગયું છે.
 
 The body looks continuous for the same reason the river does. What actually
 persists is the knower.
