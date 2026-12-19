@@ -28,36 +28,37 @@ function review(title,body){
 }
 function booking(){
  const form=$('#bookForm'); if(!form)return;
- const doc=$('#bf-doctor'),date=$('#bf-date'),slot=$('#bf-slot'),phone=$('#bf-phone'),name=$('#bf-name');
+ const doc=$('#bf-doctor'),date=$('#bf-date'),slot=$('#bf-slot');
+ const nirmal=()=>doc.selectedIndex===1;
  if(new URLSearchParams(location.search).get('doctor')==='nirmal')doc.selectedIndex=1;
+ function validate(){
+  const t=ist(), d=date.value, today=d===t.date;
+  date.min=t.date;
+  const error=!d?'':d<t.date?'Please choose today or a future date.':closed(d)?'The clinic is closed on this date. Choose another day.':today&&t.minutes>=1200?'Today’s sessions have ended. Choose another day.':'';
+  date.setCustomValidity(error);
+  slot.options[1].disabled=today&&t.minutes>=840;
+  if(slot.selectedIndex===1&&slot.options[1].disabled)slot.selectedIndex=0;
+  slot.disabled=!!error||nirmal();
+  $('#date-note').textContent=error||(!nirmal()&&today&&t.minutes>=840?'Only the evening session remains today.':'');
+ }
  function recipient(){
- $('#recipient').textContent=doc.selectedIndex?'Direct to Dr. Nirmal Shah · +91 70968 79606':'Clinic desk · +91 91738 94667';
+  $('#recipient').textContent=nirmal()?'Dr. Nirmal Shah · +91 70968 79606 · By appointment. Please confirm a time before visiting.':'Clinic desk · +91 91738 94667 · Walk-ins also welcome during clinic hours.';
+  slot.parentElement.hidden=nirmal();
+  slot.selectedIndex=0;
+  validate();
  }
  doc.onchange=recipient;recipient();
- function validate(){
- const t=ist(), d=date.value, today=d===t.date;
- date.min=t.date;
- let error=!d?'':d<t.date?'Please choose today or a future date.':closed(d)?'The clinic is closed on this date. Choose another day.':today&&t.minutes>=1200?'Today’s sessions have ended. Choose another day.':'';
- date.setCustomValidity(error);$('#date-note').textContent=error;
- slot.options[0].disabled=today&&t.minutes>=840;
- slot.options[1].disabled=today&&t.minutes>=1200;
- if(slot.options[0].disabled&&slot.selectedIndex===0&&!error)slot.selectedIndex=1;
- slot.disabled=!!error;
- if(!error&&today&&t.minutes>=840)$('#date-note').textContent='Only the evening session remains today.';
- }
- date.oninput=date.onchange=validate;validate();
- phone.oninput=name.oninput=()=>{phone.setCustomValidity('');name.setCustomValidity('')};
+ date.oninput=date.onchange=validate;
  form.onsubmit=e=>{
- e.preventDefault();
- const original=slot.selectedIndex;validate();
- const mobile=phone.value.replace(/[\s()-]/g,'').replace(/^(?:[+]91|91|0)(?=[6-9]\d{9}$)/,'');
- phone.setCustomValidity(/^[6-9]\d{9}$/.test(mobile)?'':'Enter a 10-digit Indian mobile number, with or without +91.');
- name.setCustomValidity(name.value.trim()?'':'Enter your name.');
- if(!form.reportValidity()||original!==slot.selectedIndex)return;
- const number=doc.selectedOptions[0].dataset.whatsapp;
- const msg=['Hello, I’d like to request an appointment with '+(doc.selectedIndex?'Dr. Nirmal Shah':'Dr. Sahaj Shah')+'.',name.value.trim(),'+91 '+mobile,day(date.value).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),slot.value,'Please confirm availability.'].join('\n');
- if(localPreview)return review('WhatsApp draft','To +'+number+'\n\n'+msg+'\n\nPreview only. Nothing has been sent.');
- window.open('https://wa.me/'+number+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+  e.preventDefault();
+  const original=slot.selectedIndex;validate();
+  if(!form.reportValidity()||original!==slot.selectedIndex)return;
+  const number=doc.selectedOptions[0].dataset.whatsapp;
+  const msg=['Hello, I’d like to request an appointment with '+(nirmal()?'Dr. Nirmal Shah':'Dr. Sahaj Shah')+'.',
+    date.value?day(date.value).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'',
+    nirmal()?'':slot.value,'Please confirm availability.'].filter(Boolean).join('\n');
+  if(localPreview)return review('WhatsApp draft','To +'+number+'\n\n'+msg+'\n\nPreview only. Nothing has been sent.');
+  window.open('https://wa.me/'+number+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
  };
 }
 function language(code){
