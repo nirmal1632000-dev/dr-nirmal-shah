@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.atmanmediclinic.com"
+        }
+      ],
+      "destination": "https://atmanmediclinic.com/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
