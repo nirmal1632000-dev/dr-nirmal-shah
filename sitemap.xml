@@ -2,64 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://atmanmediclinic.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://atmanmediclinic.com/doctors/dr-sahaj-shah</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://atmanmediclinic.com/doctors/dr-nirmal-shah</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services/diabetes-management</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services/hypertension</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services/thyroid-care</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services/family-medicine</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services/fever-management</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/services/psychiatry</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/faq</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://atmanmediclinic.com/contact</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
-  <url><loc>https://atmanmediclinic.com/doctors/dr-sahaj-shah</loc></url>
-  <url><loc>https://atmanmediclinic.com/doctors/dr-nirmal-shah</loc></url>
 </urlset>
